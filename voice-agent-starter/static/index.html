@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nova — Voice Desktop Agent</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="orb">✦</div><div><h1>Nova</h1><p>YOUR VOICE DESKTOP ASSISTANT</p></div></div>
+      <div class="status"><span class="dot"></span><span id="connection">Connecting…</span></div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">LOCAL DESKTOP AGENT</div>
+      <h2>Your laptop,<br><span>at your command.</span></h2>
+      <p>Talk naturally. Nova can launch approved apps, search the web, and answer questions.</p>
+      <button id="mic" class="mic" aria-label="Start voice input"><span>🎙</span></button>
+      <div id="voiceStatus" class="voice-status">Press the microphone and speak</div>
+      <div class="hint">Voice recognition works best in Chrome or Edge.</div>
+    </section>
+
+    <section class="composer">
+      <input id="message" placeholder="Try “open WhatsApp” or ask a question…" autocomplete="off">
+      <button id="send">Send ↗</button>
+    </section>
+
+    <section class="examples">
+      <div class="section-label">TRY SAYING</div>
+      <div class="chips">
+        <button>Open WhatsApp</button><button>Open Notepad</button>
+        <button>Open Calculator</button><button>Search for Python tutorials</button>
+      </div>
+    </section>
+
+    <section class="conversation">
+      <div class="section-label">CONVERSATION</div>
+      <div id="messages" class="messages">
+        <div class="bubble assistant">Hi! I'm Nova. Press the microphone or type a command to get started.</div>
+      </div>
+    </section>
+    <footer>Nova runs locally on this computer. Desktop actions are restricted to an allowlist.</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

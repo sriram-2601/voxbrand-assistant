@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "VoxBrand"
+description = "A voice-first AI shopping and customer support platform with multi-brand demo adapters, intelligent product discovery, comparison and confirmation-safe demo checkout."
+version = "1.0.0"
+id = "artifacts/voxbrand"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21351
+
+[services.development]
+run = "pnpm --filter @workspace/voxbrand run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/voxbrand", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/voxbrand/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21351"
+BASE_PATH = "/"

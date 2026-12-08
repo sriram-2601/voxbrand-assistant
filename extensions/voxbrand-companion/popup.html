@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>VoxBrand Companion</title>
+<style>
+body{width:360px;margin:0;padding:20px;box-sizing:border-box;background:#17142d;color:#f8f3e9;font:14px system-ui}h1{font-size:21px;margin:0 0 8px}h2{font-size:15px;margin:20px 0 8px}p{line-height:1.5;color:#c6c0d3}label{display:block;margin:12px 0 5px}input{width:100%;box-sizing:border-box;padding:10px;background:#242038;color:inherit;border:1px solid #595268;border-radius:8px}button{cursor:pointer;background:#dc4c34;color:white;border:0;border-radius:8px;padding:10px 12px;margin:8px 5px 0 0}button.secondary{background:#363046}button:disabled{opacity:.5;cursor:wait}#approval{padding:12px;border:1px solid #eea446;border-radius:10px;margin-top:15px;white-space:pre-wrap;overflow-wrap:anywhere}#notice{white-space:pre-wrap;overflow-wrap:anywhere;color:#f6ba65;min-height:20px}small{color:#bcb4ce;line-height:1.5;display:block}ul{padding-left:18px;font-size:12px;overflow-wrap:anywhere}
+</style></head><body>
+<h1>VoxBrand Companion</h1><small>Real actions in your browser. No passwords, OTPs or payment details. Final purchases stay manual.</small>
+<label for="app">VoxBrand app origin</label><input id="app" placeholder="https://your-app.example" autocomplete="off">
+<button id="pair">Pair this app</button><p id="paired"></p>
+<label for="site">Website origin to allow</label><input id="site" placeholder="https://www.google.com" autocomplete="off">
+<button id="grant">Grant site access</button><ul id="sites"></ul>
+<small>Permission allows visible page text to be sent to the app's AI providers during tasks. It does not grant access to every site.</small>
+<button id="arm">Enable for 15 minutes</button><button id="disarm" class="secondary">Disable now</button>
+<button id="attach" class="secondary">Use current tab for tasks</button>
+<div id="approval" hidden></div><div id="approveButtons" hidden>
+<button id="approve">Approve once</button><button id="reject" class="secondary">Reject</button></div>
+<p id="notice" role="status"></p><button id="unpair" class="secondary">Unpair and revoke all access</button>
+<script src="popup.js" type="module"></script></body></html>

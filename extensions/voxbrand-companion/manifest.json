@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "VoxBrand Computer Companion",
+  "version": "1.0.0",
+  "description": "Permissioned browser actions for VoxBrand. Site access is opt-in; input actions require explicit popup approval.",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "VoxBrand permissions and approvals" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'" }
+}

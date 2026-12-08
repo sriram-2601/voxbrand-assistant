@@ -1,0 +1,606 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 1.0.0
+servers:
+  - url: /api
+paths:
+  /jarvis/budget:
+    get:
+      operationId: getJarvisBudget
+      responses:
+        "200":
+          description: Current authenticated account daily budget
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JarvisBudget" }
+        "401":
+          description: Sign in required
+  /jarvis/status:
+    get:
+      operationId: getJarvisStatus
+      responses:
+        "200":
+          description: Real provider readiness, not simulated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JarvisStatus" }
+  /jarvis/plan:
+    post:
+      operationId: planComputerAction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ComputerTaskInput" }
+      responses:
+        "200":
+          description: One grounded browser action or a clarification
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ComputerPlan" }
+  /jarvis/research:
+    post:
+      operationId: researchLiveWeb
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ResearchInput" }
+      responses:
+        "200":
+          description: Live web research with citations
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ResearchResult" }
+  /jarvis/live-token:
+    post:
+      operationId: createLiveVoiceToken
+      responses:
+        "200":
+          description: Single-use server relay ticket, never a Google credential
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LiveVoiceToken" }
+  /healthz:
+    get:
+      operationId: healthCheck
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HealthStatus" }
+  /brands:
+    get:
+      operationId: listBrands
+      responses:
+        "200":
+          description: Demo brand adapters
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Brand" } }
+    post:
+      operationId: createBrand
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BrandInput" }
+      responses:
+        "201":
+          description: Created demo configuration
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Brand" }
+  /brands/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    patch:
+      operationId: updateBrand
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BrandInput" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Brand" }
+  /products:
+    get:
+      operationId: listProducts
+      parameters:
+        - { name: brandId, in: query, schema: { type: string } }
+        - { name: search, in: query, schema: { type: string } }
+        - { name: category, in: query, schema: { type: string } }
+        - { name: maxPrice, in: query, schema: { type: number } }
+      responses:
+        "200":
+          description: Sample products
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Product" } }
+  /conversations:
+    get:
+      operationId: listConversations
+      responses:
+        "200":
+          description: Current session history
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Conversation" } }
+    post:
+      operationId: createConversation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ConversationInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Conversation" }
+  /conversations/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getConversation
+      responses:
+        "200":
+          description: Conversation
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Conversation" }
+  /conversations/{id}/messages:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: sendMessage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MessageInput" }
+      responses:
+        "200":
+          description: AI turn
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Turn" }
+  /conversations/{id}/voice:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: sendVoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/VoiceInput" }
+      responses:
+        "200":
+          description: Audio and AI turn
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Turn" }
+  /conversations/{id}/feedback:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: submitFeedback
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/FeedbackInput" }
+      responses:
+        "200":
+          description: Recorded
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ActionResult" }
+  /cart:
+    get:
+      operationId: getCart
+      parameters:
+        - { name: brandId, in: query, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Session cart
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Cart" }
+    post:
+      operationId: addCartItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CartInput" }
+      responses:
+        "200":
+          description: Updated cart
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Cart" }
+  /cart/{brandId}/{productId}:
+    parameters:
+      - { name: productId, in: path, required: true, schema: { type: string } }
+      - { name: brandId, in: path, required: true, schema: { type: string } }
+    delete:
+      operationId: removeCartItem
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Cart" }
+  /checkout:
+    post:
+      operationId: prepareCheckout
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CheckoutInput" }
+      responses:
+        "200":
+          description: Review before confirming
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Checkout" }
+  /checkout/confirm:
+    post:
+      operationId: confirmCheckout
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ConfirmationInput" }
+      responses:
+        "200":
+          description: Simulated order only
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Order" }
+  /orders:
+    get:
+      operationId: listOrders
+      responses:
+        "200":
+          description: Session demo orders
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Order" } }
+  /support:
+    post:
+      operationId: createSupportRequest
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SupportInput" }
+      responses:
+        "201":
+          description: Demo support request
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ActionResult" }
+  /analytics:
+    get:
+      operationId: getAnalytics
+      responses:
+        "200":
+          description: Current session actual events
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Analytics" }
+components:
+  schemas:
+    JarvisBudget:
+      type: object
+      required: [resetsAt, limitUsd, reservedUsd, remainingUsd, operations, liveSessionSeconds, estimatedUsd, reportedCount, pendingCount, uncertainCount, mismatchCount, pricingChanged, pricingVersion, pricingAsOf, pricingSources]
+      properties:
+        resetsAt: { type: string }
+        limitUsd: { type: number }
+        reservedUsd: { type: number }
+        remainingUsd: { type: number }
+        liveSessionSeconds: { type: integer }
+        estimatedUsd: { type: number, description: "Known provider-list-price estimate from server-reported usage; not an invoice" }
+        reportedCount: { type: integer }
+        pendingCount: { type: integer }
+        uncertainCount: { type: integer }
+        mismatchCount: { type: integer }
+        pricingChanged: { type: boolean }
+        pricingVersion: { type: string }
+        pricingAsOf: { type: string }
+        pricingSources: { type: array, items: { type: string, format: uri } }
+        operations:
+          type: array
+          items: { $ref: "#/components/schemas/JarvisOperationBudget" }
+    JarvisOperationBudget:
+      type: object
+      required: [operation, used, limit, remaining, reservationUsd, reservedUsd, estimatedUsd, reportedCount, pendingCount, uncertainCount, mismatchCount]
+      properties:
+        operation: { type: string, enum: [plan, research, live] }
+        used: { type: integer }
+        limit: { type: integer }
+        remaining: { type: integer }
+        reservationUsd: { type: number }
+        reservedUsd: { type: number }
+        estimatedUsd: { type: number }
+        reportedCount: { type: integer }
+        pendingCount: { type: integer }
+        uncertainCount: { type: integer }
+        mismatchCount: { type: integer }
+    JarvisStatus:
+      type: object
+      required: [voiceConfigured, plannerConfigured, liveModel, purchases, message]
+      properties:
+        voiceConfigured: { type: boolean }
+        plannerConfigured: { type: boolean }
+        liveModel: { type: string }
+        purchases: { type: string }
+        message: { type: string }
+    ComputerTaskInput:
+      type: object
+      required: [request, observation, history]
+      properties:
+        request: { type: string, minLength: 1, maxLength: 4000 }
+        observation: { type: string, maxLength: 24000 }
+        history:
+          type: array
+          maxItems: 24
+          items: { $ref: "#/components/schemas/ComputerStep" }
+    ComputerStep:
+      type: object
+      required: [action, result]
+      properties:
+        action: { type: string, maxLength: 3000 }
+        result: { type: string, maxLength: 24000 }
+    ComputerCommand:
+      type: object
+      required: [kind, url, elementId, value, snapshot]
+      properties:
+        kind: { type: string, enum: [open, read, click, type, select, scroll, back] }
+        url: { type: string, maxLength: 2000 }
+        elementId: { type: string, maxLength: 80 }
+        value: { type: string, maxLength: 2000 }
+        snapshot: { type: string, maxLength: 80 }
+    ComputerPlan:
+      type: object
+      required: [reply, done, command]
+      properties:
+        reply: { type: string }
+        done: { type: boolean }
+        command:
+          anyOf:
+            - { $ref: "#/components/schemas/ComputerCommand" }
+            - { type: "null" }
+    ResearchInput:
+      type: object
+      required: [query]
+      properties:
+        query: { type: string, minLength: 3, maxLength: 4000 }
+    ResearchSource:
+      type: object
+      required: [title, url]
+      properties:
+        title: { type: string }
+        url: { type: string }
+    ResearchResult:
+      type: object
+      required: [answer, sources, searchedAt]
+      properties:
+        answer: { type: string }
+        searchedAt: { type: string }
+        sources: { type: array, items: { $ref: "#/components/schemas/ResearchSource" } }
+    LiveVoiceToken:
+      type: object
+      required: [token, model, expiresAt]
+      properties:
+        token: { type: string }
+        model: { type: string }
+        expiresAt: { type: string }
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string }
+    BrandInput:
+      type: object
+      required: [name, color, instructions, knowledgeBase]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 60 }
+        color: { type: string, pattern: "^#[0-9a-fA-F]{6}$" }
+        instructions: { type: string, maxLength: 3000 }
+        knowledgeBase: { type: string, maxLength: 10000 }
+        catalogUrl: { type: string, maxLength: 500 }
+        cartUrl: { type: string, maxLength: 500 }
+        orderUrl: { type: string, maxLength: 500 }
+    Brand:
+      allOf:
+        - { $ref: "#/components/schemas/BrandInput" }
+        - type: object
+          required: [id, type, status, description, services, demo]
+          properties:
+            id: { type: string }
+            type: { type: string, enum: [shopping, telecom, custom] }
+            status: { type: string }
+            description: { type: string }
+            services: { type: array, items: { type: string } }
+            demo: { type: boolean }
+    Product:
+      type: object
+      required: [id, name, maker, category, price, rating, image, specs, inStock, description, reason, demo]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        maker: { type: string }
+        category: { type: string }
+        price: { type: number }
+        rating: { type: number }
+        image: { type: string }
+        specs: { type: array, items: { type: string } }
+        inStock: { type: boolean }
+        description: { type: string }
+        reason: { type: string }
+        demo: { type: boolean }
+    Requirements:
+      type: object
+      properties:
+        category: { type: ["string", "null"] }
+        budget: { type: ["number", "null"] }
+        usage: { type: ["string", "null"] }
+        brandPreference: { type: ["string", "null"] }
+        features: { type: array, items: { type: string } }
+    Message:
+      type: object
+      required: [id, role, content, createdAt, mode]
+      properties:
+        id: { type: string }
+        role: { type: string, enum: [user, assistant] }
+        content: { type: string }
+        createdAt: { type: string }
+        mode: { type: string, enum: [text, voice] }
+    Conversation:
+      type: object
+      required: [id, brandId, title, createdAt, messages, requirements, products]
+      properties:
+        id: { type: string }
+        brandId: { type: string }
+        title: { type: string }
+        createdAt: { type: string }
+        messages: { type: array, items: { $ref: "#/components/schemas/Message" } }
+        requirements: { $ref: "#/components/schemas/Requirements" }
+        products: { type: array, items: { $ref: "#/components/schemas/Product" } }
+        feedback: { type: ["integer", "null"] }
+    ConversationInput:
+      type: object
+      required: [brandId]
+      properties:
+        brandId: { type: string }
+    MessageInput:
+      type: object
+      required: [content]
+      properties:
+        content: { type: string, minLength: 1, maxLength: 4000 }
+    VoiceInput:
+      type: object
+      required: [audio, format]
+      properties:
+        audio: { type: string, minLength: 1, maxLength: 15000000 }
+        format: { type: string, enum: [wav, webm, mp4, ogg] }
+    Turn:
+      type: object
+      required: [conversation, reply]
+      properties:
+        conversation: { $ref: "#/components/schemas/Conversation" }
+        reply: { type: string }
+        audio: { type: string }
+        audioFormat: { type: string }
+        action: { type: string }
+    FeedbackInput:
+      type: object
+      required: [rating]
+      properties:
+        rating: { type: integer, minimum: 1, maximum: 5 }
+    CartInput:
+      type: object
+      required: [brandId, productId, quantity]
+      properties:
+        brandId: { type: string }
+        productId: { type: string }
+        quantity: { type: integer, minimum: 1, maximum: 10 }
+    CartItem:
+      type: object
+      required: [product, quantity]
+      properties:
+        product: { $ref: "#/components/schemas/Product" }
+        quantity: { type: integer }
+    Cart:
+      type: object
+      required: [brandId, items, subtotal, shipping, total, currency]
+      properties:
+        brandId: { type: string }
+        items: { type: array, items: { $ref: "#/components/schemas/CartItem" } }
+        subtotal: { type: number }
+        shipping: { type: number }
+        total: { type: number }
+        currency: { type: string }
+    CheckoutInput:
+      type: object
+      required: [brandId, delivery]
+      properties:
+        brandId: { type: string }
+        delivery: { type: string, minLength: 5, maxLength: 300 }
+    Checkout:
+      type: object
+      required: [id, cart, delivery, expiresAt, disclaimer]
+      properties:
+        id: { type: string }
+        cart: { $ref: "#/components/schemas/Cart" }
+        delivery: { type: string }
+        expiresAt: { type: string }
+        disclaimer: { type: string }
+    ConfirmationInput:
+      type: object
+      required: [checkoutId, confirmed]
+      properties:
+        checkoutId: { type: string }
+        confirmed: { type: boolean }
+    Order:
+      type: object
+      required: [id, brandId, total, status, createdAt, delivery, items, demo]
+      properties:
+        id: { type: string }
+        brandId: { type: string }
+        total: { type: number }
+        status: { type: string }
+        createdAt: { type: string }
+        delivery: { type: string }
+        items: { type: array, items: { $ref: "#/components/schemas/CartItem" } }
+        demo: { type: boolean }
+    SupportInput:
+      type: object
+      required: [brandId, message]
+      properties:
+        brandId: { type: string }
+        message: { type: string, minLength: 5, maxLength: 2000 }
+    ActionResult:
+      type: object
+      required: [id, message]
+      properties:
+        id: { type: string }
+        message: { type: string }
+    Analytics:
+      type: object
+      required: [conversations, voiceInteractions, discoveries, cartEvents, orders, satisfaction, activity, byBrand]
+      properties:
+        conversations: { type: integer }
+        voiceInteractions: { type: integer }
+        discoveries: { type: integer }
+        cartEvents: { type: integer }
+        orders: { type: integer }
+        satisfaction: { type: ["number", "null"] }
+        activity: { type: array, items: { $ref: "#/components/schemas/Activity" } }
+        byBrand: { type: array, items: { $ref: "#/components/schemas/BrandMetric" } }
+    Activity:
+      type: object
+      required: [id, type, label, createdAt]
+      properties:
+        id: { type: string }
+        type: { type: string }
+        label: { type: string }
+        createdAt: { type: string }
+    BrandMetric:
+      type: object
+      required: [name, conversations]
+      properties:
+        name: { type: string }
+        conversations: { type: integer }
